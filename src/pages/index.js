@@ -15,7 +15,7 @@ import {
 } from "antd";
 import { UploadOutlined, DownloadOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -24,6 +24,17 @@ export default function DashboardPage() {
     const [form] = Form.useForm();
     const [record, setRecord] = useState(null);
     const [includeGear, setIncludeGear] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 768);
+
+        // Set initial value
+        handleResize();
+
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
 
     const handleFinish = (values) => {
         const {
@@ -124,7 +135,9 @@ export default function DashboardPage() {
             <section
                 style={{
                     height: "100vh",
-                    backgroundImage: "url('/images/bg/bg-01.jpg')",
+                    backgroundImage:
+                        "linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.8)), url('/images/bg/bg-01.jpg')",
+
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     display: "flex",
@@ -135,7 +148,13 @@ export default function DashboardPage() {
                 }}
             >
                 <div>
-                    <Title style={{ color: "#fff", fontSize: "3rem" }}>
+                    <Title
+                        style={{
+                            color: "#fff",
+                            fontSize: isMobile ? "2rem" : "3rem",
+                            transition: "font-size 0.3s ease",
+                        }}
+                    >
                         Welcome to Oil Change Tracker
                     </Title>
                     <Text style={{ color: "#ddd", fontSize: "1.2rem" }}>
@@ -164,7 +183,7 @@ export default function DashboardPage() {
                 >
                     <Row gutter={24}>
                         {/* Engine Oil */}
-                        <Col span={12}>
+                        <Col xs={24} sm={24} md={12}>
                             <Title level={5}>🛠 Engine Oil</Title>
                             <Form.Item
                                 label="Engine Oil Brand"
@@ -242,7 +261,7 @@ export default function DashboardPage() {
                         </Col>
 
                         {/* Gear Oil */}
-                        <Col span={12}>
+                        <Col xs={24} sm={24} md={12}>
                             <Title level={5}>⚙️ Gear Oil</Title>
                             <Form.Item>
                                 <Checkbox
